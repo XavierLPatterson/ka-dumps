@@ -33,6 +33,13 @@ todo: fill out licenses
     
     <style>
       /* I'll clean up...eventually... <:J */
+      #about-heading {
+        background:
+          linear-gradient(transparent 98%, #00000080),
+          url("https://upload.wikimedia.org/wikipedia/commons/2/2c/Grizzly_bear_den%2C_taken_from_inside%2C_on_K%27isskwatsta_mountain_near_Bella_Coola.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") top left / cover,
+          var(--transparent-tiles);
+        text-shadow: 0 0 2px #fff;
+      }
       #bio-card {
         width: auto;
         max-width: 500px;
@@ -100,13 +107,6 @@ todo: fill out licenses
       #doc-links li:last-of-type:hover {
         text-indent: 5px;
       }
-      #donate-canvas {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-      }
       #donate-svg {
         position: absolute;
         top: 0;
@@ -120,7 +120,6 @@ todo: fill out licenses
         flex-direction: column;
         padding: 0;
         background-color: #fff8;
-        /* backdrop-filter: blur(2px); */
       }
       #donate-section > * {
         padding: 0 20vmin;
@@ -257,7 +256,7 @@ todo: fill out licenses
         border: solid #00000080;
         border-width: 0 1px;
       }
-      #projects-heading { /* !PEP_img code image */
+      #projects-heading {
         background:
           linear-gradient(transparent 98%, #00000080),
           url("https://upload.wikimedia.org/wikipedia/commons/2/21/Python_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") top left / cover,
@@ -346,7 +345,7 @@ todo: fill out licenses
         flex-direction: column;
         justify-content: center;
       }
-      #s3 { /* !PEP_img some dry plain */
+      #s3 {
         background: 
           linear-gradient(
             #00000080,
@@ -365,7 +364,7 @@ todo: fill out licenses
         align-self: center;
         padding-right: 18px;
       }
-      #s4 { /* !PEP_img */
+      #s4 {
         width: 100vmin;
         height: 100vmin;
         display: flex;
@@ -513,7 +512,7 @@ todo: fill out licenses
             #000f1f 27% 28%,
             #fff 28%
           ),
-          url("https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") fixed no-repeat bottom left / cover,
+          url("https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") no-repeat bottom left / cover,
           var(--transparent-tiles) fixed;
       }
       .pl-html {
@@ -838,7 +837,6 @@ https://devdocs.io/css/important#best_practices */
                     d="m 8.9347303,37.817478 c 0,0 -1.9821613,-7.596807 3.2493837,-5.94411 5.231546,1.652699 0.707038,7.00955 -2.025026,7.146366" />
                   <use href="#tea-down-there" stroke="#fff" />
                 </mask>
-                <!-- !PEP_img -->
                 <image x="0" y="0" width="121" height="100" mask="url(#splash-mask1)" href="https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
                 <use href="#tea-down-there" stroke="#fff" filter="url(#f1)" mask="url(#splash-mask0)" />
               </svg>
@@ -938,16 +936,18 @@ https://devdocs.io/css/important#best_practices */
                   <mask id="s2-mask">
                     <path fill="#aaa" d="M0,65 C40,40 55,85 100,75 V100 H0 z" />
                     <path fill="#444" d="M0,60 C40,25 60,125 100,80 V100 H0 z" />
-                    <g fill="#fff" filter="url(#f1)">
+                    <g id="splat" fill="#fff" filter="url(#f1">
                       <path d="m 56.369878,16.743545 c 2.647634,-4.160129 9.835382,3.210376 15.082234,2.226121 5.246851,-0.984255 9.46393,-12.7134108 13.847114,-9.8626536 4.383183,2.8507566 -4.8149,9.3689176 -3.000207,13.9912066 1.814692,4.622289 13.586775,7.504318 11.877239,12.837636 C 92.466723,41.269172 81.289573,33.389231 75.53625,35.287116 69.782927,37.185001 67.185702,46.318503 63.281436,45.256303 59.37717,44.194102 65.702519,32.161888 64.759071,28.245648 63.815623,24.329408 53.835496,24.384812 55.94682,17.460351" />
                       <circle cx="75" cy="11" r="2.2" />
                       <circle cx="55" cy="28" r="3.5" />
                       <circle cx="62" cy="48" r="1.4" />
+                    </g>
+                    <g fill="#fff" filter="url(#f1)">
+                      <use href="#splat" />
                       <path d="M0,75 C35,45 40,100 100,90 V100 H0 z" />
                     </g>
                   </mask>
                 </defs>
-                <!-- !PEP_img -->
                 <image x="0" y="0" width="121" height="100" mask="url(#s2-mask)"  href="https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
               </svg>
             </section>
@@ -1008,11 +1008,10 @@ https://devdocs.io/css/important#best_practices */
             </section>
           </div>
           <div class="page display-none">
-            <h1 class="heading">about</h1>
+            <h1 id="about-heading" class="heading">about</h1>
             <section>
               <div id="bio-card">
-                <!-- !PEP_img avatar svg -->
-                <img alt="avatar image" />
+                <img src="https://cdn.kastatic.org/images/avatars/svg/piceratops-seed.svg" alt="avatar image" />
                 <div>
                   <h1>XLP</h1>
                   <a href="https://www.khanacademy.com/profile/UnavailablePIZZAtype" target="_blank">@UnavailablePIZZAtype</a>
@@ -1046,27 +1045,11 @@ https://devdocs.io/css/important#best_practices */
             <!-- shaped with Inkscape, made by moi -->
             <svg id="donate-svg" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <radialGradient id="swirl" r=".72">
-                  <stop offset="25%" stop-color="#fff" />
-                  <stop offset="27%" stop-color="#fff" />
-                  <stop offset="50%" stop-color="#0000" />
-                  <stop offset="75%" stop-color="#fff" />
-                  <stop offset="77%" stop-color="#fff" />
-                  <stop offset="100%" stop-color="#0000" />
-                </radialGradient>
                 <mask id="swirl-mask">
-                  <rect width="100" height="100" fill="url(#swirl)" />
-                  <g filter="url(#f1)">
-                    <circle cx="75" cy="35" r="10" fill="url(#swirl)" />
-                    <circle cx="10" cy="10" r="8" fill="url(#swirl)" />
-                    <circle cx="42" cy="18" r="9" fill="url(#swirl)" />
-                    <circle cx="68" cy="86" r="12" fill="url(#swirl)" />
-                  </g>
+                  <use href="#splat" transform="translate(-58, -38) rotate(15) scale(1.4)" />
                 </mask>
               </defs>
-              <!-- !PEP_img -->
               <image x="0" y="0" width="121" height="100" filter="url(#f1)" mask="url(#swirl-mask)" href="https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
-              <!-- <image x="0" y="0" width="100" height="100" filter="url(#f1)" mask="url(#swirl-mask)" href="non-assets/2Ti4.2 (600x600).jpg" /> -->
               <path
                 style="fill: none; stroke: #d9d9d9; stroke-width: 5"
                 d="m 21.179248,38.010658 c -3.543159,0.393876 -7.740725,4.142986 -7.548871,14.404504 0.191853,10.261517 3.372118,15.214667 7.057618,17.013383" />
@@ -1570,7 +1553,7 @@ https://devdocs.io/css/important#best_practices */
     </script>
 
     <!-- Thumbnail Script by moi -->
-    <script>
+    <script type="module">
       const // finally figured out how 2 make thumbnail script lol
         svg = document.getElementById("donate-svg"),
         img = new Image();
