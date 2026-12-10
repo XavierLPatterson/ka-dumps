@@ -4,14 +4,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>New program</title>
+    <title>Buy Me a Tea</title>
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&icon_names=music_note,sports_esports,brush,article,library_add,mail,phone,language,favorite,home,person,code,notifications,campaign,arrow_upward,expand_more,expand_less" />
-     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manufacturing+Consent&family=Lacquer&family=Press+Start+2P&family=UnifrakturMaguntia&display=swap" rel="stylesheet"> 
-    
+     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Manufacturing+Consent&display=swap" rel="stylesheet"> 
+
+<!--
+The following included licenses:
+  HTML5 & JS are licensed under the
+todo: fill out licenses
+-->
+
     <!-- Images
     Does this help...? maybe.
     -->
@@ -27,6 +33,35 @@
     
     <style>
       /* I'll clean up...eventually... <:J */
+      #bio-card {
+        width: auto;
+        max-width: 500px;
+        display: flex;
+        margin: 0 auto;
+        padding: 18px;
+        border-radius: 10px;
+        box-shadow: -2px 3px 4px #000000bf;
+        font-family: monospace;
+      }
+      #bio-card > img {
+        width: 75px;
+        height: 75px;
+        margin: 0 15px auto 0;
+        border-radius: 50%;
+        border: 1px solid #ff8080;
+        flex-shrink: 0;
+      }
+      #bio-card a {
+        display: block;
+        font-size: 10px;
+        margin: 0 0 12px 8px;
+        font-weight: bold;
+      }
+      #bio-card p, #this-program > p {
+        text-indent: 25px;
+        text-align: justify;
+        font-size: 12px;
+      }
       #container {
         height: 100vmin;
         /* min-height: 600px; */
@@ -41,6 +76,18 @@
         /* min-height: 600px; */
         flex-shrink: 0;
       }
+      #credits {
+        padding: 0 25px 15px 50px;
+        font-family: Calibri, system-ui, Arial;
+      }
+      #credits > li {
+        padding: 5px;
+      }
+      #credits ~ p {
+        margin-top: 25px;
+	margin-bottom: -18px;
+        font-size: 8px;
+      }
       #doc-links li:not(:first-of-type) {
         cursor: pointer;
       }
@@ -53,6 +100,33 @@
       #doc-links li:last-of-type:hover {
         text-indent: 5px;
       }
+      #donate-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #donate-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      #donate-section {
+        height: 100vmin;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0;
+        background-color: #fff8;
+        /* backdrop-filter: blur(2px); */
+      }
+      #donate-section > * {
+        padding: 0 20vmin;
+        text-align: center;
+        font-family: Calibri, system-ui, Arial;
+      }
       #fine-print {
         position: absolute;
         bottom: 0;
@@ -60,6 +134,20 @@
         text-align: left;
         font-size: 8px;
         font-family: Arial;
+      }
+      #footer-info {
+        max-width: 55%;
+        padding: 25px;
+        min-width: 150px;
+        text-align: left;
+      }
+      #footer-info td {
+        padding: 0.5px 0;
+      }
+      #footer-info > thead > tr > th {
+        padding-bottom: 10px;
+        font-size: 20px;
+        font-weight: 800;
       }
       #footer-svg {
         position: absolute;
@@ -128,7 +216,7 @@
         align-items: center;
         position: sticky;
         top: 3vmin;
-        margin: 0 3vmin -10vmin auto; /* sooo cheeky xD */
+        margin: 0 3vmin max(-10vmin, -75px) auto; /* sooo cheeky xD */
         z-index: 10;
       }
       #menu-button:hover {
@@ -151,29 +239,17 @@
         border-radius: 50%;
         background-color: #fffa;
       }
+      #no-results h1 {
+        font-size: 25vmin;
+        font-weight: bold;
+      }
       #projects {
         max-height: 90vmin;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-evenly;
         text-align: center;
-        background:
-          linear-gradient(#001f1f40, transparent 2% 98%, #001f1f40),
-          radial-gradient(
-            circle at 30% 50%,
-            #ff000040 18%,
-            transparent 18.25%
-          ),
-          radial-gradient(
-            circle at 50% 50%,
-            #00800040 25%,
-            transparent 25.25%
-          ),
-          radial-gradient(
-            circle at 70% 50%,
-            #0000ff40 18%,
-            transparent 18.25%
-          );
+        background: linear-gradient(#001f1f40, transparent 2% 98%, #001f1f40);
         overflow: hidden auto;
         scroll-snap-type: y mandatory;
         scrollbar-width: thin;
@@ -184,7 +260,8 @@
       #projects-heading { /* !PEP_img code image */
         background:
           linear-gradient(transparent 98%, #00000080),
-          url("https://upload.wikimedia.org/wikipedia/commons/2/21/Python_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") top left / cover;
+          url("https://upload.wikimedia.org/wikipedia/commons/2/21/Python_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") top left / cover,
+          var(--transparent-tiles);
         color: #fff;
         text-shadow: 0 0 4px #ff8080;
       }
@@ -276,7 +353,8 @@
             transparent 2% 98%,
             #ffffff80
           ),
-          url("https://upload.wikimedia.org/wikipedia/commons/a/a0/Yellow_House_Draw_Head_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") fixed no-repeat bottom left / cover;
+          url("https://upload.wikimedia.org/wikipedia/commons/a/a0/Yellow_House_Draw_Head_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") fixed no-repeat bottom left / cover,
+          var(--transparent-tiles) fixed;
       }
       #s3 > div {
         display: flex;
@@ -302,7 +380,8 @@
             transparent 2% 98%,
             #00000080
           ),
-          url("https://upload.wikimedia.org/wikipedia/commons/9/96/Fort_Worth_Botanical_Gardens_Rose_Garden_Wiki_%281_of_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") fixed no-repeat bottom left / cover;
+          url("https://upload.wikimedia.org/wikipedia/commons/9/96/Fort_Worth_Botanical_Gardens_Rose_Garden_Wiki_%281_of_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") fixed no-repeat bottom left / cover,
+          var(--transparent-tiles) fixed;
       }
       #s4 > * {
         max-width: 400px;
@@ -346,6 +425,19 @@
       #stats-comment {
         text-align: right;
         font-size: 8px;
+      }
+      #this-program > h1 {
+        text-align: center;
+      }
+      #this-program > p {
+        padding: 25px 15px;
+      }
+      #use-projectska {
+        display: block;
+        width: fit-content;
+        margin: 2px 0 0 auto;
+        text-decoration: underline;
+        font-family: monospace;
       }
       #wrapper {
         width: 100vmin;
@@ -400,11 +492,29 @@
       .page {
         display: block;
         position: relative;
+        background:
+          linear-gradient(
+            transparent calc(100% - 5px),
+            #00000080
+          );
         animation: fade 750ms;
       }
       .page:nth-of-type(2) > section > h2 {
         padding-left: 5vmin;
         margin-bottom: 18px;
+      }
+      .page:nth-of-type(4) {
+        background:
+          linear-gradient(
+            -135deg,
+            transparent 22%,
+            #000f1f 22% 25%,
+            transparent 25% 27%,
+            #000f1f 27% 28%,
+            #fff 28%
+          ),
+          url("https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original") fixed no-repeat bottom left / cover,
+          var(--transparent-tiles) fixed;
       }
       .pl-html {
         color: #ff9000;
@@ -426,15 +536,24 @@
         scroll-snap-align: center;
         overflow: hidden;
       }
+      .project.collab::after {
+        content: "collab";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
+        color: #f00;
+        text-shadow: 0 0 4px #ff8080;
+        font-family: "Cinzel", Arial;
+      }
       .project a {
         padding: 0 5px;
         font-size: 17px;
         font-weight: bold;
       }
       .project img {
-        width: 100px;
-        height: 100px;
-        border: 1px dashed #000;
+        max-width: calc(35vmin - 20px);
+        min-width: 150px;
         margin: 10px auto;
       }
       .project code {
@@ -454,15 +573,12 @@
       }
       .pt-game {
         color: #ff0000;
-        font-family: "Press Start 2P", system-ui, monospace;
       }
       .pt-graphic {
         color: #00ff00;
-        font-family: "Lacquer", cursive;
       }
       .pt-music {
         color: #0000ff;
-        font-family: "UnifrakturMaguntia", Times, serif;
       }
       .pt-info {
         color: #2200bf;
@@ -472,7 +588,6 @@
       }
       .pt-unknown {
         color: #00000080;
-        font-family: "Cinzel", Arial;
       }
       .xlp-font {
         font-family: "Manufacturing Consent", system-ui;
@@ -534,9 +649,10 @@
         z-index: 0;
       }
       footer > div {
-        width: 85%;
+        width: 95%;
         display: flex;
         justify-content: space-between;
+        flex-wrap: wrap;
       }
       footer > p:first-of-type {
         width: 40%;
@@ -649,8 +765,10 @@
       *[aniLeft] {
         opacity: 0;
       }
+/* NOT A GOOD PRACTICE!
+https://devdocs.io/css/important#best_practices */
       .display-none {
-        display: none;
+        display: none !important;
       }
       .unavailable {
         filter: blur(4px);
@@ -660,20 +778,8 @@
   <body>
     <svg viewBox="0 0 100 100" width="0" height="0">
       <defs>
-        <!-- octagonal shape -->
-        <path id="octagon" d="M-10,-5 L-5,-10 L5,-10 L10,-5 L10,5 L5,10 L-5,10 L-10,5 z" />
-        <!-- splash shapes -->
-        <path id="splash1" d="M75,100 C80,68 100,90 100,50 C100,0 0,25 0,10 V0 H100 V100 z" />
-        <path id="splash2" d="M50,100 C65,80 70,100 75,75 C78,60 92,70 78,82 Q72,88 72,100 z" />
-        <path id="splash3" d="M80,60 Q80,55 85,55 Q88,55 88,58 Q88,62 81,61" transform="translate(-10, 50) rotate(-30)" />
-        <!-- filter -->
         <filter id="f1">
-          <feConvolveMatrix kernelMatrix="-.1 3 .1
-                                            -3  2 -3
-                                          -.1  -3 .1"/>
-        </filter>
-        <filter id="footer-shadow">
-          <feGaussianBlur in="SourceGraphic" stdDeviation=".5" />
+          <feConvolveMatrix kernelMatrix="-0.1 3 0.1 -3 2 -3 -0.1 -3 0.1"/>
         </filter>
       </defs>
     </svg>
@@ -684,19 +790,16 @@
           <button><span class="material-icons">code</span> <b>projects</b></button>
           <button><span class="material-icons">question_mark</span> <b>about</b></button>
           <button><span class="material-icons">campaign</span> <b>credits</b></button>
-          <button><span class="material-icons">
-favorite
-</span> <b>donate</b></button>
+          <button><span class="material-icons">favorite</span> <b>donate</b></button>
         </div>
       </nav>
       <div id="wrapper">
-        <!-- Main content -->
         <main>
           <button id="menu-button"><span>+</span></button>
           <div class="page">
             <div id="hero">
               <h1 id="heroic-title" class="xlp-font">XLP</h1>
-              <p id="heroic-text">Code some code, get idea, delete code just coded, realize idea is worse, delete worse code you coded, repeat...</p>
+              <p id="heroic-text">no quote for ya...</p>
               <!-- made with Inkscape, simplified by moi -->
               <svg viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -737,7 +840,6 @@ favorite
                 </mask>
                 <!-- !PEP_img -->
                 <image x="0" y="0" width="121" height="100" mask="url(#splash-mask1)" href="https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
-                <!-- <image width="100" height="100" mask="url(#splash-mask1)" filter="url(#f1)" href="non-assets/2Ti4.2 (600x600).jpg" /> -->
                 <use href="#tea-down-there" stroke="#fff" filter="url(#f1)" mask="url(#splash-mask0)" />
               </svg>
               <button>&DownArrow;</button>
@@ -800,7 +902,7 @@ favorite
                       style="fill: none; stroke:#000; stroke-width: 1.2; stroke-linecap: round; stroke-opacity:0.25"
                       d="m 46.177793,33.773651 c 10.656956,5.513238 10.727752,19.872196 -0.614067,27.141735" />
                   </svg>
-                  <p><b>Unfortunately</b>, I'm not that <i>liquid</i> right now and I know you can't really help that. However, if you'd be so kind as to indulge my coding addiction, I just might be inspired to continue making my elaborately laborous work <b style="text-decoration: double underline;">free</b>!</p>
+                  <p><b>Unfortunately</b>, I'm not that <i>liquid</i> right now and I know you can't <em>really</em> help that. However, if you'd be so kind as to indulge my coding <b>addiction</b>, I just might be inspired to continue making my <mark>elaborately laborous</mark> work <b style="text-decoration: double underline;">free</b>!</p>
                 </div>
                 <button class="button" donate>donate &RightArrow;</button>
               </div>
@@ -808,27 +910,22 @@ favorite
             <section id="s2">
               <h1 aniLeft>Love <span class="xlp-font">x</span>-quisitry?</h1>
               <div>
-                <p>Webpages, modules, graphics, games...I just might create some <i>comple<span class="xlp-font">x</span></i> programs that'l spike your interest!</p>
+                <p>Webpages, modules, graphics, games... I just might create some <i>comple<span class="xlp-font">x</span></i> programs that'll <b style="text-decoration: double underline;">consume</b> your interests!</p>
                 <svg id="s2-svg" viewBox="0 0 100 100">
                   <image transform="translate(75, 30) rotate(20)" x="-10" y="-10" width="20" href="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
                   <image transform="translate(50, 20) rotate(8)" x="-10" y="-10" width="25" href="https://upload.wikimedia.org/wikipedia/commons/6/62/CSS3_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
                   <image transform="translate(25, 20) rotate(-10)" x="-15" y="-15" width="35" href="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
                   <image transform="translate(65, 60) rotate(12)" x="-15" y="-15" width="30" href="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
                   <image transform="translate(25, 60) rotate(-4)" x="-10" y="-10" width="25" href="https://upload.wikimedia.org/wikipedia/commons/c/c6/P5.js_icon.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
-                  <!-- <image transform="translate(75, 30) rotate(20)" x="-10" y="-10" width="20" href="non-assets/GrayBrick_tile.png" />
-                  <image transform="translate(50, 20) rotate(8)" x="-10" y="-10" width="25" href="non-assets/GrayBrick_tile.png" />
-                  <image transform="translate(25, 20) rotate(-10)" x="-15" y="-15" width="35" href="non-assets/GrayBrick_tile.png" />
-                  <image transform="translate(65, 60) rotate(12)" x="-15" y="-15" width="30" href="non-assets/GrayBrick_tile.png" />
-                  <image transform="translate(25, 60) rotate(-4)" x="-10" y="-10" width="25" href="non-assets/GrayBrick_tile.png" /> -->
                 </svg>
               </div>
               <div>
                 <div id="s2-filters">
                   <button title="Informative content" filter="info"><span class="material-icons">article</span></button>
-                  <button title="Modules/Libraries" filter="module+library"><span class="material-icons">library_add</span></button>
+                  <button title="Modules/Libraries" filter="module library"><span class="material-icons">library_add</span></button>
                   <button title="Graphics" filter="graphic"><span class="material-icons">brush</span></button>
                   <button title="Games" filter="game"><span class="material-icons">sports_esports</span></button>
-                  <button class="unavailable" title="Music" filter="music"><span class="material-icons">music_note</span></button>
+                  <button title="Music" filter="music"><span class="material-icons">music_note</span></button>
                 </div>
                 <div>
                   <button class="button" projects>more &RightArrow;</button>
@@ -852,13 +949,12 @@ favorite
                 </defs>
                 <!-- !PEP_img -->
                 <image x="0" y="0" width="121" height="100" mask="url(#s2-mask)"  href="https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
-                <!-- <image width="100" height="100" mask="url(#s2-mask)" filter="url(#f1)" href="non-assets/2Ti4.2 (600x600).jpg" /> -->
               </svg>
             </section>
             <section id="s3">
               <h1 aniLeft>Just Curious?</h1>
               <div>
-                <p>I figure you'd wanna know as much as disclosed <b>about</b> a particularly peculiar person...</p>
+                <p>Ya wanna know as much as disclosed <b>about</b> a particularly peculiar person...?</p>
                 <div>
                   <button class="button" about>more &RightArrow;</button>
                   <button class="button" donate>donate &RightArrow;</button>
@@ -867,9 +963,9 @@ favorite
             </section>
             <section id="s4">
               <h1 aniLeft>Don't fret!</h1>
-              <h4>Donating is easy and...um...it costs you nothing!</h4>
+              <h4>Donating is easy and... um... it costs you nothing!</h4>
               <button class="button" donate>donate &rightarrow;</button>
-              <p id="fine-print">donating does in fact cost time, effort, enegery, electricity, will-power, hand-eye coordination, carbs, oxygen, kindness, certainty, a smile, a want, a good attitude, an interest, a pizza, a...oooooo...pizza... etc.<br>These statements have not been evaluated by the <b>KAPC</b> nor any <b>Guardians</b>.<br><b>All statements</b> here and throughout are personal views and are also not meant to be taken as financial advice. Do your own research!</p>
+              <p id="fine-print">donating does in fact cost time, effort, enegery, electricity, will-power, hand-eye coordination, carbs, oxygen, kindness, certainty, a smile, a want, a good attitude, an interest, a pizza, a... oooooo... pizza... :o<br>These statements have not been evaluated by the <b>KAPC</b> nor any <b>Guardians</b>.<br><b>All statements</b> here and throughout are personal views and are also not meant to be taken as financial advice. Do your own research!</p>
             </section>
           </div>
           <div class="page display-none">
@@ -883,7 +979,7 @@ favorite
                 </div>
                 <div>
                   <h2 id="total-over">0</h2>
-                  <p>programs <b>100 +</b> votes</p>
+                  <p>programs <b>100</b> up</p>
                   <h2 id="total-contests">0</h2>
                   <p>contested</p>
                   <h2 id="total-collabs">0</h2>
@@ -898,8 +994,14 @@ favorite
             </section>
             <section>
               <h2>Search for projects down bellow</h2>
-              <input id="searchbar" type="search" placeholder="e.g. 'textalign' or '\module.py'" aniLeft />
-              <div id="projects"></div>
+              <input id="searchbar" type="search" placeholder="e.g. 'textalign' or 'module.py'" aniLeft />
+              <div id="projects">
+                <div id="no-results" class="project display-none">
+                  <h1>;o;</h1>
+                  <p>0 results for your search...</p>
+                </div>
+              </div>
+              <a id="use-projectska" aniLeft>use projects.ka &rarr;</a>
             </section>
             <section>
               <button class="button" donate>donate &RightArrow;</button>
@@ -907,18 +1009,141 @@ favorite
           </div>
           <div class="page display-none">
             <h1 class="heading">about</h1>
-            <!-- codaru like -->
+            <section>
+              <div id="bio-card">
+                <!-- !PEP_img avatar svg -->
+                <img alt="avatar image" />
+                <div>
+                  <h1>XLP</h1>
+                  <a href="https://www.khanacademy.com/profile/UnavailablePIZZAtype" target="_blank">@UnavailablePIZZAtype</a>
+                  <p>I'ma Believer (read in order: Mk 10:18, Is 53:5, 2 Pt 3:9, Rm 5:6-8, 1 Pt 2:22-24 then Is 41:10 🤔) with a knack for coding. I've got experience in all programming languages supported on ka and a couple not. I spend most of my time breathing, walking, trying to fall sleep, enjoying creation, crunching logic and figuring ways to get more time to code (especially on ka heheh). I love helping out, being nice, fixing things, eating pizza, reading/watching a good story and making code efficient with simplified complexity. Occasionally, I'll write stories/poems/lyrics, compose music, think up cool game ideas, put out an epic graffix, continue to ruin my grammar or shy away from locking myself into a contest's deadline.</p>
+                </div>
+              </div>
+            </section>
+            <section id="this-program">
+              <h1 aniLeft>This Program...</h1>
+              <p>...was supposed to be out a <strong>long</strong> time ago but I inevitably lost the inspiration and patience, especially cuz I redid the entire thing 4 times before lol. One random morning, I realized the program wasn't paying its rent, so I evicted it from my <em>to finish</em> list... good thing to cuz I'm tryna get back into activity. :P</p>
+              <p>I'm pretty happy with how it turned out even though there's a couple things I didn't feel like fixing to <em>perfection</em>. It's much better than my other drafts anyway, including my previous text-based python version hehe. I hope you found it interesting and maybe even useful! Don't forget to check out the <mark>credits</mark> for things I used along the way that made this page what it is! Also, I do love reading each comment and growing together so don't be too shy about asking a good question. :]</p>
+              <p>Au revoir!</p>
+            </section>
+            <section>
+              <button class="button" credits>credits &RightArrow;</button>
+            </section>
           </div>
           <div class="page display-none">
             <h1 class="heading">credits</h1>
-            <!-- Simple similar to Washington's chess credits -->
+            <section>
+              <ul id="credits">
+                <li>Wikimedia for free (licensed) images that help make the webpage look a bit more professional.</li>
+                <li>Inkscape (SVG tool) and DevDocs.io (code dictionaries) for being open source and free while making my life so much easier.</li>
+                <li>All the wonderful people who've created interesting and inspiring programs on Khan Academy.</li>
+                <li>Most of all, God, for everything.</li>
+              </ul>
+              <p>Most of the images provided by Wikimedia included licenses. Always check for licenses before using "free" stuff!</p>
+            </section>
           </div>
           <div class="page display-none">
-            <h1 class="heading">donation</h1>
+            <!-- shaped with Inkscape, made by moi -->
+            <svg id="donate-svg" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="swirl" r=".72">
+                  <stop offset="25%" stop-color="#fff" />
+                  <stop offset="27%" stop-color="#fff" />
+                  <stop offset="50%" stop-color="#0000" />
+                  <stop offset="75%" stop-color="#fff" />
+                  <stop offset="77%" stop-color="#fff" />
+                  <stop offset="100%" stop-color="#0000" />
+                </radialGradient>
+                <mask id="swirl-mask">
+                  <rect width="100" height="100" fill="url(#swirl)" />
+                  <g filter="url(#f1)">
+                    <circle cx="75" cy="35" r="10" fill="url(#swirl)" />
+                    <circle cx="10" cy="10" r="8" fill="url(#swirl)" />
+                    <circle cx="42" cy="18" r="9" fill="url(#swirl)" />
+                    <circle cx="68" cy="86" r="12" fill="url(#swirl)" />
+                  </g>
+                </mask>
+              </defs>
+              <!-- !PEP_img -->
+              <image x="0" y="0" width="121" height="100" filter="url(#f1)" mask="url(#swirl-mask)" href="https://upload.wikimedia.org/wikipedia/commons/8/8a/How_to_find_newborn_stars_%28potw2434a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
+              <!-- <image x="0" y="0" width="100" height="100" filter="url(#f1)" mask="url(#swirl-mask)" href="non-assets/2Ti4.2 (600x600).jpg" /> -->
+              <path
+                style="fill: none; stroke: #d9d9d9; stroke-width: 5"
+                d="m 21.179248,38.010658 c -3.543159,0.393876 -7.740725,4.142986 -7.548871,14.404504 0.191853,10.261517 3.372118,15.214667 7.057618,17.013383" />
+              <path
+                style="fill: #d9d9d9; stroke: #d9d9d9; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round"
+                d="m 18.800945,30.59102 c 4.221718,3.803077 38.197642,3.785295 42.226742,0 v 50.086792 c -6.112873,4.495063 -36.693136,4.693713 -42.226742,0 z" />
+              <ellipse
+                style="fill: #b2b2b2; stroke: #d9d9d9; stroke-width: 2"
+                cx="39.912453" cy="30.677391"
+                rx="21.009001" ry="3.1192765" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round"
+                d="M 18.053552,66.196359 V 41.019635" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round"
+                d="m 21.983577,31.440198 c 15.920974,2.943209 24.629339,1.421468 33.896466,0.245629" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round"
+                d="m 14.554561,39.535287 c -5.6969459,9.590662 -3.973755,25.160571 3.3,31.263158 v 10.073682 c 2.818296,5.24225 39.256451,5.383036 44.115788,-0.521052 l -0.173683,-6.078947" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round"
+                d="m 18.028245,34.845815 0.173684,-4.863161 c 4.722839,-4.498552 44.18173,-3.834847 43.421051,0.694737 l 0.347369,21.189474" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round"
+                d="M 33.650839,23.702963 C 27.98848,16.089745 38.826812,15.54572 32.642367,8.414079" />
+              <path
+                style="fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round"
+                d="M 40.232045,24.112755 C 30.87784,14.105637 48.782742,13.390549 38.566052,4.0164354" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round"
+                d="M 46.495276,23.338987 C 40.832917,15.725769 51.671249,15.181744 45.486804,8.0501033" />
+              <path
+                style="fill: #fc1a1a; stroke: #000"
+                d="m 76.501389,72.982385 c 0,0 7.415055,0.680926 7.146797,-8.808082 -0.876151,-5.146904 -13.654842,-11.140037 -13.654842,-11.140037 0,0 1.14248,3.253506 -1.938829,9.924247 -2.907625,10.318109 8.430914,10.030044 8.430914,10.030044" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round"
+                d="m 71.011715,65.248219 c 0.942792,-1.952863 2.039384,-1.598719 3.213159,-0.08684" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap:round"
+                d="m 76.916977,64.90085 c 0.694784,-1.726927 1.566996,-2.448423 2.952631,-0.260527" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round"
+                d="M 68.059085,69.156112 59.461717,67.940325 V 66.377167" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round"
+                d="m 78.21961,72.824552 1.215788,10.313141 1.910527,0.868421" />
+              <path
+                style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round"
+                d="m 74.398556,72.890325 1.389476,6.426315 5.962307,1.196525 0.260527,2.431579" />
+              <ellipse
+                style="fill: #000; stroke: #000; stroke-width: 0.8"
+                cx="87.960571" cy="71.994812"
+                rx="1.5917691" ry="1.5917689" />
+              <path
+                style="fill: #000; stroke: #000; stroke-linecap: round; stroke-linejoin: round"
+                d="m 87.485199,71.221166 -5.016082,-1.586035 4.391479,2.917718" />
+              <path
+                style="fill: #000; stroke: #000; stroke-linecap: round"
+                d="m 87.565869,70.617636 0.36844,-2.333452" />
+              <ellipse
+                style="fill: #000; fill-opacity: 0.25; stroke: none"
+                cx="78.109253" cy="83.267403"
+                rx="8.842556" ry="1.9650124" />
+            </svg>
+            <section id="donate-section">
+              <h1>Thanks for your consideration!</h1>
+              <p>Go to the <mark>T&T  (Tips & Thanks)</mark>, find the <b>Donation Thread</b>, comment <span style="text-decoration: underline;">anything</span> <b>3</b> characters or less.<br><br>To show thanks for your charitable deed, I'll make sure to tell ya of any <span class="xlp-font">x</span>-tra awesome programs I release or am involved in!</p>
+            </section>
           </div>
         </main>
         <footer class="flex-column" style="justify-content: end;">
           <svg id="footer-svg" viewBox="0 0 20 10">
+            <defs>
+              <filter id="footer-shadow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation=".5" />
+              </filter>
+            </defs>
             <g fill="#ff4040" filter="url(#footer-shadow)" transform="translate(2, -2)">
               <circle cx="17" cy="-1.75" r="1" />
               <circle cx="13" cy="4" r="1" />
@@ -936,7 +1161,7 @@ favorite
               <circle cx="13" cy="7" r="5" />
             </g>
           </svg>
-          <p>If any questions, comments or concerns should arise, feel free to reach out via the designated Khan Academy comment sections below! Thanks for visiting! :]</p>
+          <p>Questions, comments or concerns? Feel free to reach out via the designated Khan Academy comment sections below! Thanks for visiting! :]</p>
           <div>
             <ul id="doc-links" class="links">
               <li>pages</li>
@@ -956,10 +1181,33 @@ favorite
                 donate &RightArrow;
               </li>
             </ul>
-            <ul class="links">
+            <table id="footer-info">
+              <thead>
+                <th>info</th>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="material-icons">language</th>
+                  <td>fold-up chair in dat rickety shack over yonder</td>
+                </tr>
+                <tr>
+                  <th class="material-icons">phone</th>
+                  <td>NaN</td>
+                </tr>
+                <tr>
+                  <th class="material-icons">mail</th>
+                  <td>obscure mailbox on the right</td>
+                </tr>
+                <tr>
+                  <th><img style="vertical-align: middle" width="15" src="https://upload.wikimedia.org/wikipedia/commons/f/fd/GitHub_Invertocat_Logo_invert.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" /></th>
+                  <td>@XavierLPatterson</td>
+                </tr>
+              </tbody>
+            </table>
+            <!-- <ul class="links">
               <li>info</li>
               <li>
-                <span class="material-icons">language</span> a chair
+                <span class="material-icons">language</span> fold-up chair in dat rickety shack over yonder
               </li>
               <li>
                 <span class="material-icons">phone</span> NaN
@@ -970,25 +1218,13 @@ favorite
               <li>
                 <img style="vertical-align: middle" width="15" src="https://upload.wikimedia.org/wikipedia/commons/f/fd/GitHub_Invertocat_Logo_invert.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" /> @XavierLPatterson
               </li>
-            </ul>
+            </ul> -->
           </div>
-          <p>&copy; Copyright 2026 <a href="https://www.khanacademy.com/profile/UnavailablePIZZAtype" target="_blank">@UnavailablePIZZAtype</a><br>Released under the MIT License, ask before drinking my tea or using my code.</p>
+          <p>&copy; Copyright 2026 <a href="https://www.khanacademy.com/profile/UnavailablePIZZAtype" target="_blank">@UnavailablePIZZAtype</a><br>ALL rights reserved.<br>Released under the MIT License, ask before drinking my tea or using my code.</p>
         </footer>
       </div>
     </div>
     <div id="lock"></div>
-    <script>
-      
-      // const observer = new IntersectionObserver(callback);
-      // /**
-      //  * Callback for the IntersectionObserver.
-      //  * @param {IntersectionObserverEntry} entries
-      //  * @returns {void}
-      // */
-      // function callback(entries) {
-      //   // 
-      // }
-    </script>
 
     <!-- Intro Animation Script -->
     <script type="module">
@@ -1031,6 +1267,11 @@ favorite
           );
         });
       };
+    </script>
+
+    <!-- Intro Quote Script -->
+    <script type="module">
+      document.getElementById("heroic-text").innerText = ["Life aint always sweet, it's often black coffee, full of bitter truth...stimulating nevertheless :p", "insert super cheeky quote that'd make any normal person cry... ;o;", "I'm not procrastinating...I'm helping this chair fulfill its purpose! :]", "Code some code, get idea, delete code just coded, realize idea is worse, delete worse code you coded, repeat...", "God bless! Peace out!", "Look on the bright side and you just might see the Son.", "Out of my mind, back in 5!", "Whether you think you can or can't you're right but whether you do or don't try is your decision."][Math.round(7 * Math.random())];
     </script>
 
     <!-- Navigation + Page Switching Script -->
@@ -1100,6 +1341,9 @@ favorite
       document.querySelectorAll("button[about]").forEach(element => {
         element.onclick = () => toPage(2);
       });
+      document.querySelectorAll("button[credits]").forEach(element => {
+        element.onclick = () => toPage(3);
+      });
       document.querySelectorAll("button[donate]").forEach(element => {
         element.onclick = () => toPage(4);
       });
@@ -1142,19 +1386,20 @@ favorite
       window.togglePage = togglePage;
     </script>
 
-    <!-- Create/Search Program Script -->
+    <!-- Create + Search Program Script -->
     <script type="module">
-      /* NOTE:
-      Only use search bar for searching (filters can be applied by doing typing types maybe by typing "\html" or "\game.py" and then text "\game.py B7").
-      Top picks are projects shown first.
-      */
       const // 
         projects = document.getElementById("projects"),
+        noResults = document.getElementById("no-results"),
         searchbar = document.getElementById("searchbar"),
-        programs = [],
-        titles = [],
-        // 100+ votes, contests, collabs, releases
-        totals = [0, 0, 0, 0];
+        programDivs = [],
+        searchData = [];
+      let // 
+        total100up = 0,
+        totalconts = 0,
+        totalcolls = 0,
+        totalrels = 0,
+        shouldReorder = false;
 
       /**** UTILITIES ****/
       /**
@@ -1163,8 +1408,8 @@ favorite
        * @param {string} title
        * @param {string} type
        * @param {string} lang
-       * @param {boolean} promote
-       * @param {number} b
+       * @param {number} b 001: 100+ votes, 010: contest, 100: collab
+       * @param {boolean} collab
       */
       function registerProgram(src, title, type = undefined, lang = undefined, b = 0) {
         const //
@@ -1190,72 +1435,177 @@ favorite
         img.alt = "program thumbnail";
         div.append(img, a, code);
         div.classList.add('project');
-        programs.push(div);
-        titles.push(title);
+        div.style.order = programDivs.length;
+        programDivs.push(div);
+        searchData.push(`${title} ${type}.${lang}`.toLowerCase());
         projects.appendChild(div);
-        if (b & 1) totals[0]++;
-        if (b & 2) totals[1]++;
-        if (b & 4) totals[2]++;
-        totals[3]++;
+        if (b & 1) total100up++;
+        if (b & 2) totalconts++;
+        if (b & 4) {
+          div.classList.add("collab");
+          searchData[searchData.length - 1] += " collab";
+          totalcolls++;
+        }
+        totalrels++;
+      }
+      /**
+       * Adjust order and visibility of programs
+       * based on what the value of searchbar is.
+       */
+      function search() {
+        const //
+          str = searchbar.value,
+          trimmed = str.trim();
+        if (str.length !== 0 && str.trim() === "") return;
+        const // 
+          searchValue = trimmed.toLowerCase(),
+          data = [],
+          words = searchValue.split(" ");
+        let n = 0;
+        // apply points based on program relativeness
+        // to searchValue
+        for (let i = 0; i < programDivs.length; i++) {
+          let points = 0;
+          if (searchData[i].includes(searchValue)) {
+            points++; // includes searchValue anywhere
+            if (searchData[i].startsWith(words[0]))
+              points++; // starts with searchValue
+          }
+          // may be obsolete...at least a bit annoying...
+          if (words.length > 1) {
+            for (let word of words) {
+              if (searchData[i].includes(word))
+                points++; // includes words
+            }
+          }
+          data.push([i, points]);
+        }
+        data.sort((a, b) => b[1] - a[1]);
+        for (let i = 0; i < data.length; i++) {
+          programDivs[data[i][0]].style.order = i;
+          if (data[i][1] === 0) programDivs[
+            data[i][0]
+          ].classList.add("display-none");
+          else {
+            programDivs[data[i][0]].classList.remove("display-none");
+            n++;
+          }
+        }
+        if (n === 0) noResults.classList.remove("display-none");
+        else noResults.classList.add("display-none");
+        projects.scrollTo(0, 0);
       }
 
       /**** ACTIONS ****/
       
-      // program registeration
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "textalign.py 5.1 | Module", "module", "py");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "Like this AC", "graphic", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "Climactic", "music", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "Did you know that the 'quick' brown-ish fox jumped over the mosty lazy dog 123,456,789.0 times!!? That fox retired afterward. XP", "info", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "super long title of a program that has many votes", "graphic", "py");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "another super long title", "unknown", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "title 4", "game", "pjs");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "titles are very long these days", "graphic", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "Alright in the End", "music", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "boring program", "unknown", "html");
-      registerProgram("https://www.khanacademy.com/profile/UnavailablePIZZAtype", "B7 [Alpha.0.1 REMAKE]", "game", "py");
+      // program registration
+      registerProgram("https://www.khanacademy.org/computer-programming/like-this-ac/6161722075168768", "Like this AC?", "graphic", "pjs");
+      registerProgram("https://www.khanacademy.org/computer-programming/hello/4628055137304576", "hello", "graphic", "html");
+      registerProgram("https://www.khanacademy.org/computer-programming/testing-the-green-ghost-theory/6548181213954048", "Testing the Green Ghost theory", "graphic", "pjs");
+      registerProgram("https://www.khanacademy.org/python-program/textalignpy-51-module/6454969571328000", "textalign.py 5.1 | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/tokeningpy-module/4951658576068608", "tokening.py | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/b7-sorta-update-alpha228-wip-lol/4970799755083776", "B7 (Alpha.1.28)", "game", "py");
+      registerProgram("https://www.khanacademy.org/computer-programming/like-this-ac-ii/6207265631748096", "Like this AC? II", "graphic", "html");
+      registerProgram("https://www.khanacademy.org/computer-programming/marcis-desert-remade/6141512659156992", "marci's Desert Remade", "graphic", "pjs");
+      registerProgram("https://www.khanacademy.org/python-program/bigcharpy-utilitymodule/4506122908516352", "bigchar.py | Utility/Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/mainmenupy-module/6621052113698816", "mainmenu.py | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/computer-programming/share-your-cookies/4595962017857536", "share your cookies?", "graphic", "pjs");
+      registerProgram("https://www.khanacademy.org/python-program/textalignpy-50-module/5594809697157120", "textalign.py 5.0 | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/textalignpy-4-module/4731859531055104", "textalign.py 4.0 | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/textalignpy-30-module/5506739380076544", "textalign.py 3.0 | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/textalignpy-25-module/6459249285054464", "textalign.py 2.5 | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/textalignpy-2-module/6424921828147200", "textalign.py 2.0 | Module", "module", "py");
+      registerProgram("https://www.khanacademy.org/python-program/b7-quick-update-alpha119-technically-alpha120-revised-intro/5929607778189312", "B7 (Revised-Alpha.1.19/Alpha.1.20)", "game", "py");
+      registerProgram("https://www.khanacademy.org/python-program/b7-game-update-alpha119-many-lines-of-code-i-got-lazy-so-i-didnt-count/6189101766590464", "B7 (Alpha.1.19)", "game", "py");
+      registerProgram("https://www.khanacademy.org/python-program/b7-game-update-alpha113-near-1059-lines-of-code-has-collision-physics-and-read-the-comments-in-the-code-plz/6501448620097536", "B7 (Alpha.1.13)", "game", "py");
       
-      document.getElementById("total-over").innerText = totals[0];
-      document.getElementById("total-contests").innerText = totals[1];
-      document.getElementById("total-collabs").innerText = totals[2];
-      document.getElementById("total-releases").innerText = totals[3];
+      
+      document.getElementById("total-over").innerText = total100up;
+      document.getElementById("total-contests").innerText = totalconts;
+      document.getElementById("total-collabs").innerText = totalcolls;
+      document.getElementById("total-releases").innerText = totalrels;
 
-      // home filter buttons
-      document.querySelector("button[filter=\"info\"]").addEventListener("click", e => {
-        searchbar.value = '\\info ';
-        // todo: filter projects based on search
-        window.togglePage(1);
+      // program searching (home's filter buttons and searchbar)
+      document.querySelectorAll(
+        "#s2-filters button"
+      ).forEach(e => {
+        e.addEventListener("click", () => {
+          window.togglePage(1);
+          searchbar.value = e.getAttribute("filter");
+          search();
+        });
       });
+      searchbar.addEventListener("input", search);
+    </script>
 
-      // searchbar things
-      searchbar.addEventListener("input", e => {
-        console.log("searching...");
-        // todo: filter projects based on search
-      });
+    <!-- Coming Soon Script -->
+    <script type="module">
+      const up = document.getElementById("use-projectska");
+      up.onclick = () => {
+        console.log("\"projects.ka\" is currently unavailable! Subscribe to get notified when it's released!");
+        alert("\"projects.ka\" is currently unavailable! Subscribe to get notified when it's released!");
+      };
     </script>
 
     <!-- Text Animation Script -->
     <script type="module">
-      const //
-        observer = new IntersectionObserver(e => {
-          e.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.animate({
-                opacity: [0, 1],
-                translate: ["-25px 0", "0 0"]
-              }, {
-                duration: 500,
-                fill: "forwards",
-                easing: "cubic-bezier(.68, -0.55, .27, 1.55)"
-              });
-              observer.unobserve(entry.target);
-            }
-          });
-        }, {rootMargin: "0% 0% -18% 0%", threshold: 0.1});
+      const observer = new IntersectionObserver(e => {
+        e.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.animate({
+              opacity: [0, 1],
+              translate: ["-25px 0", "0 0"]
+            }, {
+              duration: 500,
+              fill: "forwards",
+              easing: "cubic-bezier(.68, -0.55, .27, 1.55)"
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {rootMargin: "0% 0% -18% 0%", threshold: 0.1});
       document.querySelectorAll("*[aniLeft]").forEach(element => {
         observer.observe(element);
       });
     </script>
 
+    <!-- Thumbnail Script by moi -->
+    <script>
+      const // finally figured out how 2 make thumbnail script lol
+        svg = document.getElementById("donate-svg"),
+        img = new Image();
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        // ta be nice ta ka staff, i've lowered the res by half :P
+        c.width = 300;
+        c.height = 300;
+        c.getContext("2d").drawImage(img, img.width / 4, 0, img.width, img.height, 0, 0, 600, 600);
+        window.top.postMessage(c.toDataURL(), "*");
+      };
+    </script>
+
     <!-- <script type> -->
   </body>
-</html>
+</html> <!--
+crazy time went inta dis... was it worth it? i donno yet :p
+
+Fun Facts:
+Inspiration for this page's theme came about when I accidently clicked on an MC modder's "Buy Me a Coffee" link. I don't usually drink coffee so I changed it to tea. <:J
+Took some inspiration from the subpages of S.M.V, Gray Wolf, Radar, Ace Rogers, Leafer Studios and AKnawKneeMouse Coder.
+This program was indeed reacreated 5 times! 1st was terrible. 2nd was too red. 3rd used swiper.js (what was i thinkin lol). 4th used the KA api (which i forgor the inexistence of such ;-;). 5th is this one heheh.
+KA's colors inspired this program's color scheme.
+I almost redid this program a 6th time but instead cut down and simplified content. XP
+I wanted to work on some games and graphics but realized I keep releasing without posting my subpage (cuz it's an old py version), which is bad for business lol.
+I was gunna finish this in october (2026) but I moved across the country irl so it was finished in late november (2026) and then released in december (2026). XP
+The java cup was going to be the model for each cup but I didn't feel like looking up copyright shtuffs.
+
+Shoutouts:
+Thanks LJ for being my 1st subber! :D
+And thank you peeps who've been subbed even through my extensive inactivity. XP
+
+"Pending" collabs:
+... etc.
+
+-->
