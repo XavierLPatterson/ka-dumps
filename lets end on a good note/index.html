@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <!--Fonts and icons-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..300,0..1,-50..200"/>
+        <title>let's end on a good note y'all ;)</title>
+        <!--Styling-->
+        <style>
+            * {
+                transition: 150ms;
+            }
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+                font-family: "Lato", sans-serif;
+                background-color: #3b4553;
+                transition: 150ms;
+
+                opacity: 0;
+                overflow: hidden;
+            }
+    
+            .audio-player {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+                border-radius: 10px;
+                width: 300px;
+            }
+    
+            .audio-player button {
+                margin-top: 5px;
+                padding: 5px 5px;
+                text-align: center;
+                border: none;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0);
+                color: #f11;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                filter: brightness(100%);
+                border-radius: 20px;
+            }
+            .audio-player button:disabled,
+            .audio-player button[disabled]{
+                background-color: none;
+                display: none;
+            }
+            .audio-player button:hover {
+                /* filter: brightness(85%);*/
+                filter: brightness(70%);
+                /* background-color: rgba(0, 0, 0, 0.1);*/
+            }
+            
+            #canvas {
+                border-radius: 20px;
+                background-color: #393E46;
+                margin-top: 30px;
+                
+                position: relative;
+                left: 50%;
+                transform: translate(-50%);
+                
+                /*box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);*/
+            }
+            
+            #UIall {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .spinner {
+                display: none;
+                width: 40px;
+                height: 40px;
+                border: 5px solid #EEEEEE;
+                border-top: 5px solid #f11;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+                margin-top: 10px;
+            }
+    
+            @keyframes spin {
+                0% { 
+                    transform: rotate(0deg); }
+                100% { 
+                    transform: rotate(360deg); }
+            }
+    
+            .controls {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                margin-top: 10px;
+            }
+            
+            
+            .vol-controls {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                margin-left: -205px;
+            }
+            
+            #ALL {
+                display: none;
+            }
+            
+            #mute-icon {
+                color:  #EEEEEE;
+                cursor: pointer;
+                font-size: 25px;
+                font-weight: 500;
+            }
+            
+            #volume {
+                position: relative;
+                display: inline;
+                width: 80px;
+                height: 8px;
+                -webkit-appearance: none;
+                appearance: none;
+                background: rgba(255, 173, 0, 0.5);
+                border-radius: 20px;
+                margin-left: 10px;
+                cursor: pointer;
+            }
+            #volume::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 15px;
+                height: 15px;
+                background-color: #f11;
+                border-radius: 50%;
+                cursor: pointer;
+                background-clip: content-box;
+                margin-top: -3.5px;
+            }
+            #volume::-webkit-slider-thumb:hover {
+                box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.2);
+            }
+            #volume::-moz-range-thumb:hover {
+                box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.2);
+            }
+            #volume::-ms-thumb:hover {
+                box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.2);
+            }
+            
+            #volume::-moz-range-thumb {
+                width: 15px;
+                height: 15px;
+                background-color: #f11;
+                border-radius: 50%;
+                cursor: pointer;
+                background-clip: content-box;
+                margin-top: -3.5px;
+            }
+            #volume::-ms-thumb {
+                width: 15px;
+                height: 15px;
+                background-color: #f11;
+                border-radius: 50%;
+                cursor: pointer;
+                background-clip: content-box;
+                margin-top: -3.5px;
+            }
+            
+            #volume::-webkit-slider-runnable-track {
+                width: 100%;
+                height: 8px;
+                cursor: pointer;
+                background: rgba(255, 173, 0, 0.5);
+                border-radius: 20px;
+            }
+            #volume::-moz-range-track {
+                width: 100%;
+                height: 8px;
+                cursor: pointer;
+                background: rgba(255, 173, 0, 0.5);
+                border-radius: 20px;
+            }
+            #volume::-ms-track {
+                width: 100%;
+                height: 8px;
+                cursor: pointer;
+                background: rgba(255, 173, 0, 0.5);
+                border-radius: 20px;
+                border-color: transparent;
+                color: transparent;
+            }
+            
+            #volume::-webkit-slider-runnable-track {
+                background: linear-gradient(to right, #f11 0%, #f11 var(--volume-level, 100%), rgba(255, 173, 0, 0.5) var(--volume-level, 100%), rgba(255, 173, 0, 0.5) 100%);
+            }
+            #volume::-moz-range-track {
+                background: linear-gradient(to right, #f11 0%, #f11 var(--volume-level, 100%), rgba(255, 173, 0, 0.5) var(--volume-level, 100%), rgba(255, 173, 0, 0.5) 100%);
+            }
+            #volume::-ms-fill-lower {
+                background: #f11;
+                border-radius: 20px;
+            }
+            #volume::-ms-fill-upper {
+                background: rgba(255, 173, 0, 0.5);
+                border-radius: 20px;
+            }
+            
+    
+            .material-symbols-outlined {
+                font-size: 50px;
+                font-weight: 900;
+            }
+    
+            .progress-bar {
+                position: relative;
+                width: 100%;
+                height: 8px;
+                border-radius: 20px;
+                background: rgba(255, 173, 0, 0.5);
+                margin-top: 10px;
+                cursor: pointer;
+            }
+    
+            .progress-bar-inner {
+                position: absolute;
+                left: 0;
+                top: 0;
+                background-color: #f11;
+                height: 100%;
+                width: 0;
+                border-radius: 20px;
+                font-size: 0;
+            }
+    
+            .progress-bar-selector {
+                position: absolute;
+                top: -4px;
+                width: 15px;
+                height: 15px;
+                background-color: #f11;
+                border-radius: 40px;
+                cursor: pointer;
+                background-clip: content-box;
+            }
+            .progress-bar-selector:hover {
+                box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.2);
+            }
+    
+            .time-display {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                color: #EEEEEE;
+            }
+            #current-time {
+                margin-left: -40px;
+                margin-top: -13px;
+            }
+            #total-time {
+                margin-right: -40px;
+                margin-top: -13px;
+            }
+    
+            h1 {
+                color: #EEEEEE;
+                text-align: center;
+                margin: 0;
+                margin-top: 15px;
+                margin-bottom: -5px;
+            }
+            p {
+                color: #EEEEEE;
+                text-align: center;
+                margin: 0;
+                margin-top: 15px;
+                margin-bottom: -5px;
+            }
+            
+            /* 
+                For some reason it only updates live if I 
+                use a label. So, I moved this off the screen
+                
+                idk why CSS is the way it is lol
+            
+            */
+            #volume-value {
+                position: absolute;
+                left: -10px;
+                top: -10px;
+            }
+            
+            #fast-forward-btn {
+                color: #EEEEEE;
+            }
+            #playback-btn {
+                color: #EEEEEE;
+            }
+            
+            #nextTrack {
+                position: absolute;
+                top: 50%;
+                /* 
+                    Center alignment trick. 
+                    I luv CSS transformations!!!!! 
+                */
+                transform: translate(0, -50%);
+                right: 10px;
+            }
+            #prevTrack {
+                position: absolute;
+                top: 50%;
+                transform: translate(0, -50%);
+                left: 15px;
+            }
+            
+            
+            #songInfo {
+                width: 100%;
+                font-size: 10px;
+            }
+            
+            /* Pages */
+            #info {
+                text-align: left;
+                display: flex; 
+                justify-content: flex-start;
+                display: grid; justify-items: start;
+            }
+            
+        </style>
+        <!--Navigation-->
+        <style>
+            nav {
+                display: flex;
+                justify-content: center;
+                position: fixed;
+                top: 10px;
+                width: 100%;
+                left: 50%;
+                transform: translate(-50%);
+                z-index: 2;
+            }
+            nav.sticky {
+                position: fixed;
+                top: 0;
+                
+            }
+            nav ul {
+                list-style-type: none;
+                padding: 3px 5px;
+                margin: 0;
+                display: flex;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.2);
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+                box-shadow: 0px 0px 15px rgb(0, 0, 0, 0.5);
+                border-radius: 20px;
+            }   
+            nav ul li {
+                /*Make this responsive*/
+                margin: 0 15px;
+            }
+            nav ul li a {
+                color: white;
+                text-decoration: none;
+                /* Make this responsive */
+                padding: 10px 18px;
+                display: block;
+                border-radius: 20px;
+                user-select: none;
+            }
+            nav ul li a:hover {
+                cursor: pointer;
+                background-color: #f11;
+            }
+        </style>
+
+        <!-- copyright breh - XLP -->
+        <style>
+            #fineprint {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100vw;
+                text-align: center;
+                padding: 5px;
+                font-size: 8px;
+                font-family: system-ui, monospace;
+            }
+        </style>
+
+        <!-- bcuz meh compositions aint top notch - XLP -->
+        <style>
+            #warn {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                background-color: #000;
+                text-align: center;
+                color: #fff;
+            }
+            #warn > * {
+                margin: 10px;
+            }
+            #warn > *:not(h1) {
+                max-width: 275px;
+            }
+            #warn > button {
+                width: 100px;
+                height: 25px;
+                font-size: 20px;
+                font-family: monospace;
+                border: none;
+                background-color: transparent;
+                transition: all 100ms ease-in-out;
+                color: #fff;
+                cursor: pointer;
+            }
+            #warn > button:hover {
+                background-color: #fff;
+                color: #000;
+            }
+            #warn > button:active {
+                background-color: transparent;
+                color: #fff;
+                border: 1px solid #fff;
+            }
+            #warn > h1 {
+                color: #f00;
+                font-size: 60px;
+            }
+        </style>
+
+        <!-- background canvas stuffs - XLP -->
+        <style>
+            #back {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: -1;
+            }
+        </style>
+
+        <!-- todo: get jsdelivr urls after i dump in ka-dump -->
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/climacticextended.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/aftertheseyearsii.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/beenwandering.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/inevitabilityii.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/lonesometoo.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/subsuquential.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/XavierLPatterson/ka-dumps/lets end on a good note/alrightintheend.js"></script>
+    </head>
+    <body>
+        <!-- Background canvas -->
+        <canvas id="back" width="600" height="600">the background is broke :[</canvas>
+
+        <!--Loader-->
+        <div class="spinner" id="spinner"></div>
+        <!--Basically all the content lol-->
+        <div class="audio-player" id = "ALL">
+            <!--<nav id="navbar">
+                <ul>
+                    <li><a id="homeLink" class="tablink" onclick="openPage('home', this, '#00ADB5', true); Scroll(0);">Audio Player</a></li>
+                    <li><a id="infoLink" class="tablink" onclick="openPage('info', this, '#00ADB5', true); Scroll(0);">Do it Yourself!</a></li>
+                    <li><a id="convertLink" class="tablink" onclick="openPage('convert', this, '#00ADB5', true); Scroll(0);">Convert</a></li>
+                    
+                </ul>
+            </nav>-->
+            <!--Pages-->
+            <div id = "home" class = "tabcontent">
+                <!--The cool lookn thingy-->
+                <canvas id="canvas"></canvas>
+                <!--Title-->
+                <h1 id="songTitle">Song Title</h1>
+                
+                <!--All the stinkn UI -->
+                <div id = "UIall">
+                    <div class="controls">
+                        <button id="playback-btn">
+                            <span class="material-symbols-outlined">fast_rewind</span>
+                        </button>
+                        <button id="play-pause-btn" disabled>
+                            <span id="play-pause-icon" class="material-symbols-outlined">play_arrow</span>
+                        </button>
+                        <button id="fast-forward-btn">
+                            <span class="material-symbols-outlined">fast_forward</span>
+                        </button>
+                    </div>
+                    <div class="vol-controls">
+                        <span id="mute-icon" class="material-symbols-outlined">volume_up</span>
+                        <label for="volume"><span id="volume-value">1</span></label>
+                        <input type="range" id="volume" name="volume" min="0" max="1" step="0.01" value="1">
+                    </div>
+                    <!---->
+                    
+                    <div class="progress-bar" id="progress-bar">
+                        <div id="progress-bar-inner" class="progress-bar-inner"></div>
+                        <div id="progress-bar-selector" class="progress-bar-selector"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="current-time">0:00</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                    <!--
+                    
+                    Optional. I have this here in case I want it lol
+                    -->
+                    <div class="plback-controls" style = "display: none;">
+                        <label for="playbackRate">Playback Rate: <span id="playbackRate-value">1</span></label>
+                        <input type="range" id="playbackRate" name="playbackRate" min="0.5" max="2" step="0.01" value="1">
+                    </div>
+                    
+                    <!--Left and right track buttons-->
+                    <button id = "prevTrack"><span class="material-symbols-outlined">arrow_back_ios</span></button>
+                    <button id = "nextTrack"><span class="material-symbols-outlined">arrow_forward_ios</span></button>
+                    <p id="songInfo">Song Info</p>
+                </div>
+            </div>
+            <!--<div id = "info" class = "tabcontent">
+                <h1>Playing Audio On KA has never been easier</h1>
+                
+                
+            </div>
+            <div id = "convert" class = "tabcontent">
+                <h1>Hello2!</h1>
+            </div>-->
+        </div>
+
+        <p id="fineprint">2026 &copy; XLP<br>Music player and base UI by Arrow</p>
+        <div id="warn">
+            <h1>WARNING!</h1>
+            <p>Contains sound!<br>Volume may seem to spike due to the inexperienced composer!<br><br><strong>Your discretion advised!</strong></p>
+            <button>continue</button>
+        </div>
+    </body>
+
+    <!-- if there be no animations i cry - XLP -->
+    <script type="module">
+        document.body.animate({opacity: [0, 1]}, {duration: 1000, fill: "forwards"});
+    </script>
+
+    <!-- The base64 player -->
+    <script type>
+(() => {    
+
+//an array of audio tracks
+const tracks = [
+    {
+        name: "Climactic Extended",
+        str: climacticextended,
+        songInfo: "An extended edition (just about the last 30% is extended from the original). I'll never forget KA at its highest peek. This tune was created a year or so ago but now it just reminds me of the good'ol days. :)"
+    },
+    {
+        name: "After These Years II",
+        str: aftertheseyearsii,
+        songInfo: "Another extended but also mostly a remake of a tune that didn't turn out as I had hoped. Music and coding are very similar. XP"
+    },
+    {
+        name: "Been Wandering",
+        str: beenwandering,
+        songInfo: "This one is actually still gonna end up in a soundtrack just not quite the same cuz the theme of the game fits a more guitar or world style. The title is also supposed to be a bit of a play on words tho cuz I've been \"wondering\" if ya'd join us on... the other places...! :D"
+    },
+    {
+        name: "Inevitability (II)",
+        str: inevitabilityii,
+        songInfo: "Really old. One of my first creations when I first started composing. I saw this while searching for some straggler tunes to release and was like \"ig it was inevitable ka would go this route with their not so recent decisions...\", so here it is. :/"
+    },
+    {
+        name: "Lonesome Too",
+        str: lonesometoo,
+        songInfo: "yus... am lonesome too..."
+    },
+    {
+        name: "Subsuquential",
+        str: subsuquential,
+        songInfo: "This tune was actually a base for a game theme I never got around to finishing... sad right?"
+    },
+    {
+        name: "Alright In The End",
+        str: alrightintheend,
+        songInfo: "We'll be alright folks. Keep going, keep growing. ;u;"
+    }
+];
+
+
+//collect and delete animation frames that have already occured 
+for(var i = window.requestAnimationFrame(function() {}); i > 0; i--) {
+    window.cancelAnimationFrame(i);
+}
+
+/*
+    Base64 audio player class for decoding 
+    and playing base64 audio strings.
+    Most of the variable and function names are lengthy and 
+    explain themselves. But let me know if you want a
+    particular part explained
+    - Created about 1 and a half years ago
+*/
+class AudioBuffer {
+    //construct a audio buffer using the built in AudioContext . A gain node is constructed to manipulate the audio
+    constructor() {
+        this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        this.analyser = this.audioContext.createAnalyser();
+        this.source = null;
+        this.buffer = null;
+        this.gainNode = this.audioContext.createGain();
+        this.gainNode.connect(this.audioContext.destination);
+        this.gainNode.connect(this.analyser);
+        this.analyser.fftSize = 32;
+    }
+    
+    //load string asynchronously 
+    async setBase64String(audioBufferString) {
+        this.audioBufferString = audioBufferString;
+        await this._initializeBuffer();
+    }
+    
+    //had to add this because the reload button on KA would not refresh the audio
+    resetAudioContext() {
+        if (this.source) {
+            try {
+                this.source.stop();
+            } 
+            catch (e) {
+                console.warn("source stop failed or already stopped:", e);
+            }
+            this.source.disconnect();
+        }
+
+        if (this.audioContext && this.audioContext.state !== 'closed') {
+            this.audioContext.close();
+        }
+
+        //reinitialize
+        this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        this.gainNode = this.audioContext.createGain();
+        this.gainNode.connect(this.audioContext.destination);
+
+        console.log("Audio context has been reset");
+    }
+    
+    
+    //the audio buffer
+    async _initializeBuffer() {
+        // sorry arrow... i had to ruin yo code xP
+        // const binaryString = atob(this.audioBufferString.split(',')[1]);
+        const binaryString = atob(this.audioBufferString);
+        const bytes = Uint8Array.from(binaryString, char => char.charCodeAt(0));
+        this.buffer = await this.audioContext.decodeAudioData(bytes.buffer);
+    }
+
+    _createSource() {
+        this.source = this.audioContext.createBufferSource();
+        this.source.buffer = this.buffer;
+        this.source.connect(this.gainNode);
+    }
+    
+    //audio manipulation
+    play(startTime, pauseTime, playbackRate) {
+        if (this.audioContext.state === 'suspended') {
+            this.audioContext.resume();
+        }
+        this._createSource();
+        this.source.playbackRate.value = playbackRate;
+        this.source.start(0, pauseTime);
+        return this.audioContext.currentTime - pauseTime;
+    }
+    pause() {
+        if (this.source) {
+            this.source.stop();
+        }
+    }
+    setVolume(volume) {
+        this.gainNode.gain.value = volume;
+    }
+}
+
+/*
+    Audio player class that extends the Base64 class 
+    to include UI controls.
+    
+    This is basically a huge example of using my AudioBuffer to play music with as many features as I can think of!
+    
+    Again, the names speak for themselves. Happy coding!
+*/
+class AudioPlayer {
+    //construct and configure the audioplayer as an extension of the AudioBuffer
+    constructor() {
+        this.audioBufferString = new AudioBuffer();
+        this.isPlaying = false;
+        this.startTime = 0;
+        this.pauseTime = 0;
+        this.animationFrameId = null;
+        this.isDragging = false;
+        this.currentTrackIndex = 0;
+        this.initUI();
+    }
+    
+    //load audio
+    async addAudio(audioBufferString) {
+        this.showLoading();
+        await this.audioBufferString.setBase64String(audioBufferString);
+        this.hideLoading();
+        document.getElementById('play-pause-btn').disabled = false;
+        this._updateTotalTime();
+    }
+    
+    //part of the UI, the rest is below this class
+    initUI() {
+        document.getElementById('play-pause-btn').addEventListener('click', () => {
+            this.togglePlayPause();
+        });
+
+        document.getElementById('volume').addEventListener('input', (event) => {
+            const volume = event.target.value;
+            this.audioBufferString.setVolume(volume);
+            document.getElementById('volume-value').textContent = volume;
+            document.getElementById('mute-icon').textContent = volume == 0 ? 'volume_off' : 'volume_up';
+        });
+
+        document.getElementById('progress-bar').addEventListener('mousedown', (event) => {
+            this._onProgressBarMouseDown(event);
+        });
+
+        document.getElementById('progress-bar-selector').addEventListener('mousedown', (event) => {
+            this._onProgressBarMouseDown(event);
+        });
+
+        document.addEventListener('mousemove', (event) => {
+            this._onProgressBarMouseMove(event);
+        });
+
+        document.addEventListener('mouseup', () => {
+            this._onProgressBarMouseUp();
+        });
+
+        //volume shading
+        document.getElementById('volume').addEventListener('input', function() {
+            this.style.setProperty('--volume-level', `${this.value * 100}%`);
+        });
+
+        document.getElementById('playback-btn').addEventListener('click', () => {
+            this.rewind();
+        });
+
+        document.getElementById('fast-forward-btn').addEventListener('click', () => {
+            this.fastForward();
+        });
+
+        document.getElementById('prevTrack').addEventListener('click', () => {
+            this.prevTrack();
+        });
+
+        document.getElementById('nextTrack').addEventListener('click', () => {
+            this.nextTrack();
+        });
+    }
+
+    //play and pause
+    play() {
+        const playbackRate = document.getElementById('playbackRate').value;
+        this.startTime = this.audioBufferString.play(this.startTime, this.pauseTime, playbackRate);
+        this.isPlaying = true;
+        this._updatePlayPauseButton();
+        this._updateProgress();
+    }
+    pause() {
+        this.audioBufferString.pause();
+        this.pauseTime = this.audioBufferString.audioContext.currentTime - this.startTime;
+        this.isPlaying = false;
+        this._updatePlayPauseButton();
+        cancelAnimationFrame(this.animationFrameId);
+    }
+    togglePlayPause() {
+        if (this.isPlaying) {
+            this.pause();
+        } else {
+            this.play();
+        }
+    }
+    
+    //rewind button and fast-forward button
+    rewind() {
+        this.pause();
+        this.pauseTime = Math.max(0, this.pauseTime - 5);
+        if (!this.isPlaying) {
+            this.play();
+        }
+    }
+    fastForward() {
+        this.pause();
+        this.pauseTime = Math.min(this.audioBufferString.buffer.duration, this.pauseTime + 5);
+        if (!this.isPlaying) {
+            this.play();
+        }
+    }
+    
+    //load the previous track and configure
+    async prevTrack() {
+        this.showLoading();
+        this.currentTrackIndex = (this.currentTrackIndex - 1 + tracks.length) % tracks.length;
+        this.pause();
+        await this.addAudio(tracks[this.currentTrackIndex].str);
+        document.getElementById("songTitle").innerText = tracks[this.currentTrackIndex].name;
+        
+        document.getElementById("songInfo").innerHTML = tracks[this.currentTrackIndex].songInfo; 
+        
+        this.startTime = 0;
+        this.pauseTime = 0;
+        this._resetProgressBar();
+        this.hideLoading();
+    }
+    //same thing for next track but in reverse
+    async nextTrack() {
+        this.showLoading();
+        this.currentTrackIndex = (this.currentTrackIndex + 1) % tracks.length;
+        this.pause();
+        await this.addAudio(tracks[this.currentTrackIndex].str);
+        document.getElementById("songTitle").innerText = tracks[this.currentTrackIndex].name;
+        document.getElementById("songInfo").innerHTML = tracks[this.currentTrackIndex].songInfo; 
+        this.startTime = 0;
+        this.pauseTime = 0;
+        this._resetProgressBar();
+        this.hideLoading();
+    }
+    
+    //toggle loading screen
+    showLoading() {
+        document.getElementById('spinner').style.display = 'block';
+        document.getElementById('ALL').style.display = 'none';
+    }
+    hideLoading() {
+        document.getElementById('spinner').style.display = 'none';
+        document.getElementById('ALL').style.display = 'block';
+    }
+
+    //the progress bar
+    _updateProgress() {
+        const duration = this.audioBufferString.buffer.duration;
+        const update = () => {
+            if (this.isPlaying && !this.isDragging) {
+                const currentTime = this.audioBufferString.audioContext.currentTime - this.startTime;
+                const progress = (currentTime / duration) * 100;
+                document.getElementById('progress-bar-inner').style.width = `${progress}%`;
+                document.getElementById('progress-bar-selector').style.left = `calc(${progress}% - 5px)`;
+                document.getElementById('current-time').textContent = this._formatTime(currentTime);
+                
+                //if song complete
+                if(currentTime > duration){
+                    this.pause();
+                    this._resetProgressBar();
+                    this.startTime = 0;
+                    this.pauseTime = 0;
+                }
+                
+                //update loading bar
+                this.animationFrameId = requestAnimationFrame(update);
+            }
+        };
+        update();
+    }
+    _updatePlayPauseButton() {
+        const playPauseIcon = document.getElementById('play-pause-icon');
+        playPauseIcon.textContent = this.isPlaying ? 'pause' : 'play_arrow';
+    }
+    _onProgressBarMouseDown(event) {
+        this.isDragging = true;
+        this.pause();
+        this._updateProgressBar(event);
+    }
+    _onProgressBarMouseMove(event) {
+        if (this.isDragging) {
+            this._updateProgressBar(event);
+        }
+    }
+    _onProgressBarMouseUp() {
+        if (this.isDragging) {
+            this.isDragging = false;
+            this.play();
+        }
+    }
+    _updateProgressBar(event) {
+        const rect = document.getElementById('progress-bar').getBoundingClientRect();
+        const offsetX = event.clientX - rect.left;
+        const width = rect.width;
+        const progress = Math.max(0, Math.min(1, offsetX / width));
+        document.getElementById('progress-bar-inner').style.width = `${progress * 100}%`;
+        document.getElementById('progress-bar-selector').style.left = `calc(${progress * 100}% - 5px)`;
+        this.pauseTime = this.audioBufferString.buffer.duration * progress;
+        document.getElementById('current-time').textContent = this._formatTime(this.pauseTime);
+    }
+    
+    //time stamps and reconfiguration of the progress bar
+    _updateTotalTime() {
+        const duration = this.audioBufferString.buffer.duration;
+        document.getElementById('total-time').textContent = this._formatTime(duration);
+    }
+    _resetProgressBar() {
+        document.getElementById('progress-bar-inner').style.width = `0%`;
+        document.getElementById('progress-bar-selector').style.left = `calc(0% - 5px)`;
+        document.getElementById('current-time').textContent = this._formatTime(0);
+    }
+    _formatTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+    
+    resetPlayer() {
+        if (this.audioBufferString) {
+            this.audioBufferString.resetAudioContext();
+            this.isPlaying = false;
+            this.startTime = 0;
+            this.pauseTime = 0;
+            console.log("audio player fully reset");
+        }
+    }
+}
+
+let editing = false;
+if(!editing){
+
+//try and attempt to clear previous strings, this doesn't work properly however, anyone have any bright ideas?
+if (window.example && window.example.audioBufferString.audioContext) {
+    const ctx = window.example.audioBufferString.audioContext;
+    if (ctx.state !== "closed") {
+        try {
+            ctx.close();
+        } 
+        catch (e) {
+            console.error("failed to close audiocontext", e);
+        }
+    }
+    window.example.resetPlayer();
+}
+
+//the magic!
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        window.example = new AudioPlayer();
+
+        window.example.pause();
+        window.example.startTime = 0;
+        window.example.pauseTime = 0;
+        window.example._resetProgressBar();
+
+        const ui8a = new Uint8Array(window.example.audioBufferString.analyser.frequencyBinCount);
+//// START CANVAS
+//HTML Canvas for the audio player image
+const canvas = document.getElementById("canvas");
+/**
+ * @type {CanvasRenderingContext2D}
+*/
+const ctx = canvas.getContext('2d');
+
+//this is fun =D
+const width = canvas.width = 250;
+const height = canvas.height = 250;
+
+//ctx.fillStyle = "";
+//ctx.fillRect(0, 0, 400, 400);
+
+//U+266C
+//const text = "\u266C" || "♬";
+// arrow bleu #00ADB5
+
+
+
+//ctx.fillText(text, width/2, height/2 + 50);
+
+/**
+ * Quick circle function that uses CanvasRenderingContext2D.arc.
+ * @param {number} x
+ * @param {number} y
+ * @param {number} s
+ * @param {number} d
+*/
+function circle(x, y, s, d) {
+    ctx.arc(x + Math.cos(x * d * d), y + Math.sin(y * d * d), s, 0, Math.PI * 2);
+    // sr + (st - sr) * amt
+}
+const //
+    /**
+     * @type {HTMLCanvasElement}
+    */
+    bgcan = document.getElementById("back"),
+    bgctx = bgcan.getContext("2d");
+let raf; // maybe use interval instead of aniframe
+bgctx.filter = "blur(8px)";
+bgctx.fillStyle = "#393E4622"; 
+
+function loop() {
+    // some maths
+    let d = Math.min(raf % 500, 500 - raf % 500) / 250;
+    // get audio data
+    window.example.audioBufferString.analyser.getByteFrequencyData(ui8a);
+    // clear and draw
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.beginPath();
+        ctx.fillStyle = "#f113";
+        circle(62, 33, 10, d);
+    ctx.fill();
+    ctx.beginPath();
+        ctx.fillStyle = "#f118";
+        circle(175, 80, 15, d - .2);
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.fillStyle = "#f11a";
+        circle(70, 185, 20, d - .5);
+    ctx.fill();
+
+    ctx.beginPath();
+        ctx.fillStyle= "#f11";
+        ctx.arc(20, 250, 51, 0, 2 * Math.PI, false);
+        ctx.arc(4, 192, 36, 0, 2 * Math.PI, false);
+        //ctx.arc(3, 148, 20, 0, 2 * Math.PI, false);
+    ctx.fill();
+
+    ctx.beginPath();
+        ctx.fillStyle= "#f11";
+        ctx.arc(218, -1, 51, 0, 2 * Math.PI, false);
+        ctx.arc(258, 50, 31, 0, 2 * Math.PI, false);
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+        ctx.translate(276, 278);
+        ctx.rotate(Math.PI * 0.75);
+        ctx.strokeStyle= "#f11";
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = "#f11";
+        ctx.shadowBlur = 10;
+        //this is a newer canvas function that very few people are aware of. I just discovered it recently. 
+        ctx.roundRect(Math.sin(15 * d * d), Math.cos(15 * d * d), 70, 112, 10 + 10 * d);
+        ctx.roundRect(-18 + Math.cos(2.5 * d * d), 302 + Math.sin(2 * d * d), 100, 112, 10 + 10 * d);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.font = "150px Lato";
+
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = "#f11";
+    ctx.lineCap = 'round';
+    ctx.shadowColor = "#f11";
+    ctx.shadowBlur = 2 + 3 * d;
+
+    ctx.beginPath();
+        ctx.moveTo(80, 124 - 20 * (ui8a[0] / 128) + (10 * d));
+        ctx.lineTo(80, 126 + 20 * (ui8a[8] / 128) - (9 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(95, 124 - 20 * (ui8a[9] / 128) + (8 * d));
+        ctx.lineTo(95, 126 + 20 * (ui8a[1] / 128) - (7 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(110, 124 - 20 * (ui8a[2] / 128) + (6 * d));
+        ctx.lineTo(110, 126 + 20 * (ui8a[10] / 128) - (5 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(125, 124 - 20 * (ui8a[11] / 128) + (6 * d));
+        ctx.lineTo(125, 126 + 20 * (ui8a[3] / 128) - (7 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(140, 124 - 20 * (ui8a[4] / 128) + (8 * d));
+        ctx.lineTo(140, 126 + 20 * (ui8a[12] / 128) - (9 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(155, 124 - 20 * (ui8a[13] / 128) + (10 * d));
+        ctx.lineTo(155, 126 + 20 * (ui8a[5] / 128) - (9 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(170, 124 - 20 * (ui8a[6] / 128) + (8 * d));
+        ctx.lineTo(170, 126 + 20 * (ui8a[14] / 128) - (7 * d));
+    ctx.stroke();
+    ctx.beginPath();
+        ctx.moveTo(185, 124 - 20 * (ui8a[15] / 128) + (6 * d));
+        ctx.lineTo(185, 126 + 20 * (ui8a[7] / 128) - (5 * d));
+    ctx.stroke();
+    // draw on bgcan
+    bgctx.clearRect(0, 0, 600, 600);
+    // bgctx.fillRect(0, 0, 600, 600);
+    bgctx.drawImage(canvas, 0, 0, width, height, 0, 0, 600, 600);
+    raf = requestAnimationFrame(loop);
+}
+
+// hide warn after continuing
+const //
+    warn = document.getElementById("warn"),
+    bttn = warn.querySelector("button");
+bttn.onclick = () => {
+    warn.style.display = "none";
+    loop();
+};
+//// END CANVAS
+
+        //spiner visibility and setup initial track
+        document.getElementById("spinner").style.display = "block";
+        document.getElementById("songTitle").innerText = tracks[0].name;
+        document.getElementById("songInfo").innerHTML = tracks[0].songInfo;
+        
+        //load the first track when audio player initializes
+        await window.example.addAudio(tracks[0].str);
+    } 
+    catch (e) {
+        console.error("Error setting up the audio player:", e);
+    } 
+    finally {
+        document.getElementById("spinner").style.display = "none";
+    }
+});
+}
+else {
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('ALL').style.display = 'block';
+}
+
+})();
+
+        </script>
+    <!--Thumb script by bluebird-->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
+        /**
+            The Thumbnail Script 2.1.0 12/18/2023 
+            by Bluebird@kaid_157624541333313939750668
+        **/    
+    </script>
+    <script type>
+        var r=600,s=document.documentElement.clientWidth;window.parent.html2canvas=t=>{try{html2canvas(document.getElementById("back"),{width:s,height:s,useCORS:!0,onclone:t=>t.getAnimations().forEach((t=>{try{t.finish()}catch{}}))}).then((t=>{var e=document.createElement("canvas");e.width=r,e.height=r,e.getContext("2d").drawImage(t,0,0,t.width,t.height,0,0,r,r),window.top.postMessage(e.toDataURL(),"*")})).catch((t=>{alert("Thumbnail Script Error: "+t)}))}catch{window.top.postMessage(document.createElement("canvas").toDataURL(),"*")}};
+    </script>
+</html>
+<!--
+
+WARNING!
+Contains audio. I'm still a bit of an amateur so these aint too good and especially not well balanced... volume may seem to spike when listening! <:D
+
+Credit to Arrow@arrow.programming
+    I was way too lazy to build my own music player so I stole arrow's and ate some pizza. :)
+    He won't mind. :)
+    ...
+    I think. :<
+
+All of these tunes I made a long time ago but never got into enough activity to post em. It's quite unfortunate to be doing this now but better late then never ig... :/
+
+Most of these were going to be put into game albums if I ever got the time to polish the songs, finish the album and make a game lol but now you'll get to listen to em out of context ig. Maybe I should call this bunch "a farewell track" idk lol. Hope y'all enjoy my most-likely last project on ka! :]
+
+Which one was y'all's fav? Lemme know done below! :)
+
+May the Lord watch over your coming and going both now and forever more. - psalm 121:8
+God bless, peace out! :]
+- XLP
+
+-->
+
